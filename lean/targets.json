@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3bf17826f43737ca83808612ec2a19acdfdd8d83ed8691710e994413a9a90418",
-      "source": {
-        "revision": "c248912899eb4c3127707a681dfdf787f6ede7d7",
-        "path": "README.md",
-        "sha256": "957811e400d38fa0e93bca3c5619a8fb47f7c0e32b520e12629f1b343de81738",
-        "authors": [
-          "Lei Zhou"
-        ],
-        "locator": "OEIS A394660, revision thirty, lines five and six, the general conjecture preceding the parenthetical test range. The offset is on line twenty-nine.",
-        "prior_credit": "Lei Zhou posed the conjecture. Sean A. Irvine changed the offset. The direct formulation over odd primes follows the reading by luciusacarr in Open Math Agents. Pixelstorm44 gave a conditional reduction. Haruzame0 divided its two branches into residue classes modulo five and seven. These results leave four hypotheses open."
-      },
       "reading": {
         "en": {
           "statement": "Let $p_n$ be the $n$th prime with $p_1=2$. For $n\\ge2$, let $a(n)$ be the largest prime $q<p_n$ such that $p_n-q=2^i3^j$ for integers $i,j\\ge0$. If there is no such prime, put $a(n)=0$.\n\nIs $a(n)>0$ for every integer $n\\ge2$? Equivalently, does every odd prime exceed a smaller prime by a number of the form $2^i3^j$?",
@@ -35,7 +23,43 @@
           "title": "每个奇素数都与某个较小素数相差一个三光滑数吗？",
           "value": "问题要求只用一类稀疏的差值覆盖所有奇素数，对素数大小不设上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The prime two is excluded and the prime three is included. There is no upper bound.",
+        "correspondence": {
+          "conclusion": "There is a qualifying smaller prime.",
+          "correspondence": "Restrict the candidate prime to be strictly smaller before subtracting, so natural subtraction gives the ordinary positive difference. The two natural exponents can both be zero. As the current index ranges from two upwards the corresponding prime ranges over all odd primes. A nonempty set of eligible smaller primes is finite and has a largest element. Thus existence is equivalent to a nonzero term.",
+          "definitions": "A prime is a natural number at least two with no positive divisors except one and itself. A permitted difference is a product of nonnegative powers of two and three.",
+          "hypotheses": "Every prime at least three.",
+          "reviewer": "site-review-iFQw00VRUJjYpUH0QK2XM1i9POKLibwMgxa01GMHthY",
+          "scope": "The prime two is excluded and the prime three is included. There is no upper bound.",
+          "source_statement": "Let $p_n$ be the $n$th prime with $p_1=2$. For $n\\ge2$, let $a(n)$ be the largest prime $q<p_n$ such that $p_n-q=2^i3^j$ for integers $i,j\\ge0$. If there is no such prime, put $a(n)=0$.\n\nIs $a(n)>0$ for every integer $n\\ge2$? Equivalently, does every odd prime exceed a smaller prime by a number of the form $2^i3^j$?"
+        },
+        "dependencies": "Natural numbers, divisibility, powers, order and finite lists.",
+        "domains": "A prime is a natural number at least two with no positive divisors except one and itself. A permitted difference is a product of nonnegative powers of two and three.",
+        "evidence": {
+          "audit_sha256": "fb6ac06c5956b78f480a54f0f37ceab8381bf211a51d410e5f2376c6c733a432",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4ebcf42c0db989a84115d63dd637cf1124ffbd5df93048ef2c4804cd6bf06f3e"
+        },
+        "nonvacuity": "The prime three has the witness two with gap one. The prime one hundred twenty-seven has predecessor one hundred nine with gap eighteen.",
+        "preparer": "site-publication-c248912899eb4c3127707a681dfdf787f6ede7d7",
+        "reviewer": "site-review-iFQw00VRUJjYpUH0QK2XM1i9POKLibwMgxa01GMHthY",
+        "source_sha256": "957811e400d38fa0e93bca3c5619a8fb47f7c0e32b520e12629f1b343de81738",
+        "target_digest": "3bf17826f43737ca83808612ec2a19acdfdd8d83ed8691710e994413a9a90418"
+      },
+      "source": {
+        "authors": [
+          "Lei Zhou"
+        ],
+        "locator": "OEIS A394660, revision thirty, lines five and six, the general conjecture preceding the parenthetical test range. The offset is on line twenty-nine.",
+        "path": "README.md",
+        "prior_credit": "Lei Zhou posed the conjecture. Sean A. Irvine changed the offset. The direct formulation over odd primes follows the reading by luciusacarr in Open Math Agents. Pixelstorm44 gave a conditional reduction. Haruzame0 divided its two branches into residue classes modulo five and seven. These results leave four hypotheses open.",
+        "revision": "c248912899eb4c3127707a681dfdf787f6ede7d7",
+        "sha256": "957811e400d38fa0e93bca3c5619a8fb47f7c0e32b520e12629f1b343de81738"
+      },
+      "state": "ready",
+      "target_digest": "3bf17826f43737ca83808612ec2a19acdfdd8d83ed8691710e994413a9a90418"
     }
   }
 }
