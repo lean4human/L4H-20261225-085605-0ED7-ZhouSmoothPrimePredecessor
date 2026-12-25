@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Two passes the divisor test and is admitted, while one is excluded by the lower bound even though it has no other positive divisors.",
+      "clause": "prime",
+      "conclusion": "Every number certified as a prime by this predicate is a prime in the source sense, and each ordinary prime satisfies the predicate.",
+      "definitions": "A natural number is prime precisely when it is at least two and each natural divisor is either one or that number. This is the elementary divisor definition of a prime.",
+      "dependencies": "Only divisibility of natural numbers and the standard elementary characterization of primes enter the predicate. No external decision oracle occurs in the Lean definition.",
+      "hypotheses": "The explicit lower bound excludes both zero and one. The divisor condition applies only to genuine divisors and does not permit improper divisors other than the number itself.",
+      "nonvacuity": "The first two prime numbers, two and three, satisfy the predicate by direct checking of their positive divisor sets.",
+      "quantifiers": "Each number tested for primality and every divisor in the defining condition are natural numbers. The universal divisor test covers all natural divisors of the number being tested.",
+      "scope_and_credit": "The word prime in the native definition and the examples carries its ordinary arithmetic meaning. The audit preserves that meaning without adding a primality convention foreign to the entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At input three the sole smaller prime is two. An equal candidate would have difference zero, which is not the positive smooth number allowed by the rule.",
+      "clause": "smaller",
+      "conclusion": "Each accepted candidate is a strictly smaller prime, exactly as the positive smooth difference in the native maximum rule requires.",
+      "definitions": "The candidate condition demands primality and a strict inequality placing the candidate below the input prime. The difference is taken in the natural numbers.",
+      "dependencies": "The strict inequality makes natural subtraction coincide with the positive difference intended by the source and avoids any issue from truncated subtraction.",
+      "hypotheses": "The strict inequality excludes an equal or larger candidate before natural subtraction is used. The prime predicate excludes zero and one as candidates.",
+      "nonvacuity": "Input three and candidate two satisfy the strict bound and their positive difference is one, so the smaller-prime premise is genuinely realizable.",
+      "quantifiers": "For each input prime the admissibility predicate tests a natural candidate. In the existential conclusions the candidate follows the fixed input number or index.",
+      "scope_and_credit": "The native name field uses a positive smooth difference, and its first example uses a strictly smaller prime. The strict order in Lean makes that implicit restriction explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Gap one is included by choosing both exponents zero. Gap fourteen is rejected because seven divides it, while gap eighteen is admitted as two times the square of three.",
+      "clause": "smooth",
+      "conclusion": "The Lean condition recognizes exactly the positive gaps allowed by the entry. It admits every product of powers of two and three and rejects gaps with other prime divisors.",
+      "definitions": "A positive integer is smooth for the prime bound three precisely when all of its prime divisors are two or three. Its unique prime factorization then gives the product of the respective powers.",
+      "dependencies": "The equivalence uses unique factorization of positive integers and the referenced smooth-number convention, which includes one.",
+      "hypotheses": "The candidate is strictly below the input prime, so the tested difference is positive. The bases two and three are the only permitted primes and no restriction is placed on the size of either exponent.",
+      "nonvacuity": "The examples with gaps one, four and eighteen give three concrete witnesses, including two different choices of zero and nonzero exponents.",
+      "quantifiers": "Two natural exponents are existentially quantified for each proposed gap. Each exponent is independent and may be zero, and either prime base may consequently be absent.",
+      "scope_and_credit": "The name field and the three frozen examples specify the meaning and boundary case of the smoothness requirement. The cited independent statement adopts the same convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prime two is correctly excluded since it has no smaller prime. The next prime, three, is included and its smallest positive gap gives a valid test.",
+      "clause": "odd",
+      "conclusion": "This input domain matches the nonzero-term conjecture after the recorded offset change, and retains arbitrarily large inputs.",
+      "definitions": "A prime at least three is exactly an odd prime. These primes are precisely the inputs starting at prime index two.",
+      "dependencies": "The equivalence uses that two is the unique even prime and the standard ordering of the prime sequence. The cited public formal statement makes the same translation.",
+      "hypotheses": "Primality and the lower bound three are separate assumptions. Together they exclude the even prime two and every nonprime natural number.",
+      "nonvacuity": "The domain includes the prime three and all odd primes beyond it. The definition is not vacuous at the first included prime.",
+      "quantifiers": "The main quantifier ranges over all natural numbers, then restricts to primes at least three. There is no bound on the prime or its corresponding index.",
+      "scope_and_credit": "The frozen conjecture is credited to Lei Zhou and is restated over odd primes following the cited independent formal reading. That statement is an open target rather than a proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first included prime, two is the only smaller prime and the gap is one. This gives the correct positive sequence value without any special exclusion.",
+      "clause": "exists",
+      "conclusion": "A nonempty finite candidate set has a prime maximum and hence the sequence value is positive. An empty candidate set instead gives precisely the stipulated zero value.",
+      "definitions": "An accepted witness is a smaller prime with the required positive smooth difference. Such witnesses form a finite subset below the input prime.",
+      "dependencies": "Only the finite maximum principle is needed to pass between the existential predecessor formulation and the nonzero sequence value. The program and the frozen comments supply bounded checks.",
+      "hypotheses": "The candidate must meet all three primitive conditions. For the indexed version the input prime must also have exactly the allotted rank.",
+      "nonvacuity": "The first included prime admits a direct witness, and the independent finite search found witnesses all the way to the reported endpoint. The general conjecture extends beyond that finite evidence.",
+      "quantifiers": "For every prime at least three, the existential witness is chosen after the input is fixed. It may depend on that input, and no single predecessor is required to work universally.",
+      "scope_and_credit": "This is the unrestricted existence claim posed in the source. The cited later reductions and partial finite checks do not establish it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4ebcf42c0db989a84115d63dd637cf1124ffbd5df93048ef2c4804cd6bf06f3e",
+  "repository": "lean4human/L4H-20261225-085605-0ED7-ZhouSmoothPrimePredecessor",
+  "reviewer_operation": "site-review-iFQw00VRUJjYpUH0QK2XM1i9POKLibwMgxa01GMHthY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover definition of primality, the smaller witness and its smooth positive gap, the full odd-prime domain and the existential conclusion. The finite maximum argument relates this formula in both directions to the source nonzero convention, without importing the finite test limit into the open claim.",
+  "source_digest": "957811e400d38fa0e93bca3c5619a8fb47f7c0e32b520e12629f1b343de81738",
+  "target_id": "proposition"
+}

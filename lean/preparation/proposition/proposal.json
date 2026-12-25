@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "prime number",
+      "id": "prime",
+      "lean_fragment": "2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prime(n)-a(n)",
+      "id": "smaller",
+      "lean_fragment": "zhouIsPrime q ∧ q < p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3-smooth number",
+      "id": "smooth",
+      "lean_fragment": "∃ a b : Nat, p - q = 2 ^ a * 3 ^ b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "No term is 0",
+      "id": "odd",
+      "lean_fragment": "∀ p : Nat, zhouIsPrime p → 3 ≤ p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "No term is 0",
+      "id": "exists",
+      "lean_fragment": "∃ q : Nat, zhouPredecessor p q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c248912899eb4c3127707a681dfdf787f6ede7d7",
+  "reading": {
+    "en": {
+      "contribution": "This asks whether a sparse set of differences suffices for all odd primes, with no upper bound.",
+      "credit": "Lei Zhou posed the conjecture. Sean A. Irvine changed the offset. The direct formulation over odd primes follows the reading by luciusacarr in Open Math Agents. Pixelstorm44 gave a conditional reduction. Haruzame0 divided its two branches into residue classes modulo five and seven. These results leave four hypotheses open.",
+      "motivation": "The nearest smaller prime can fail the test. Can all smaller primes fail at once?",
+      "statement": "Let $p_n$ be the $n$th prime with $p_1=2$. For $n\\ge2$, let $a(n)$ be the largest prime $q<p_n$ such that $p_n-q=2^i3^j$ for integers $i,j\\ge0$. If there is no such prime, put $a(n)=0$.\n\nIs $a(n)>0$ for every integer $n\\ge2$? Equivalently, does every odd prime exceed a smaller prime by a number of the form $2^i3^j$?",
+      "title": "Does every odd prime have a smaller prime at a three-smooth distance?"
+    },
+    "zh": {
+      "contribution": "问题要求只用一类稀疏的差值覆盖所有奇素数，对素数大小不设上界。",
+      "credit": "Lei Zhou 提出猜想，Sean A. Irvine 修改了起始下标。直接对奇素数量化的表述参考了 Open Math Agents 中 luciusacarr 的解读。 Pixelstorm44 给出一项条件归约。Haruzame0 将其两个分支分别按模五和模七的余数细分，所得四项假设仍未解决。",
+      "motivation": "紧邻的前一个素数可能不符合条件。有没有可能所有较小素数都不符合条件？",
+      "statement": "按从小到大的顺序记第 $n$ 个素数为 $p_n$，其中 $p_1=2$。对 $n\\ge2$，令 $a(n)$ 为满足 $q<p_n$ 且 $p_n-q=2^i3^j$ 的最大素数 $q$，其中 $i,j$ 为非负整数。若不存在这样的素数，令 $a(n)=0$。\n\n是否对每个整数 $n\\ge2$ 都有 $a(n)>0$？等价地，每个奇素数是否都与某个较小素数相差一个形如 $2^i3^j$ 的数？",
+      "title": "每个奇素数都与某个较小素数相差一个三光滑数吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261225-085605-0ED7-ZhouSmoothPrimePredecessor",
+  "review_scope": {
+    "boundary_cases": "The prime two is excluded and the prime three is included. There is no upper bound.",
+    "correspondence": {
+      "conclusion": "There is a qualifying smaller prime.",
+      "correspondence": "Restrict the candidate prime to be strictly smaller before subtracting, so natural subtraction gives the ordinary positive difference. The two natural exponents can both be zero. As the current index ranges from two upwards the corresponding prime ranges over all odd primes. A nonempty set of eligible smaller primes is finite and has a largest element. Thus existence is equivalent to a nonzero term.",
+      "definitions": "A prime is a natural number at least two with no positive divisors except one and itself. A permitted difference is a product of nonnegative powers of two and three.",
+      "hypotheses": "Every prime at least three.",
+      "reviewer": "site-review-iFQw00VRUJjYpUH0QK2XM1i9POKLibwMgxa01GMHthY",
+      "scope": "The prime two is excluded and the prime three is included. There is no upper bound.",
+      "source_statement": "Let $p_n$ be the $n$th prime with $p_1=2$. For $n\\ge2$, let $a(n)$ be the largest prime $q<p_n$ such that $p_n-q=2^i3^j$ for integers $i,j\\ge0$. If there is no such prime, put $a(n)=0$.\n\nIs $a(n)>0$ for every integer $n\\ge2$? Equivalently, does every odd prime exceed a smaller prime by a number of the form $2^i3^j$?"
+    },
+    "dependencies": "Natural numbers, divisibility, powers, order and finite lists.",
+    "domains": "A prime is a natural number at least two with no positive divisors except one and itself. A permitted difference is a product of nonnegative powers of two and three.",
+    "nonvacuity": "The prime three has the witness two with gap one. The prime one hundred twenty-seven has predecessor one hundred nine with gap eighteen.",
+    "preparer": "site-publication-c248912899eb4c3127707a681dfdf787f6ede7d7",
+    "reviewer": "site-review-iFQw00VRUJjYpUH0QK2XM1i9POKLibwMgxa01GMHthY",
+    "source_sha256": "957811e400d38fa0e93bca3c5619a8fb47f7c0e32b520e12629f1b343de81738",
+    "target_digest": "3bf17826f43737ca83808612ec2a19acdfdd8d83ed8691710e994413a9a90418"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lei Zhou"
+    ],
+    "locator": "OEIS A394660, revision thirty, lines five and six, the general conjecture preceding the parenthetical test range. The offset is on line twenty-nine.",
+    "path": "README.md",
+    "prior_credit": "Lei Zhou posed the conjecture. Sean A. Irvine changed the offset. The direct formulation over odd primes follows the reading by luciusacarr in Open Math Agents. Pixelstorm44 gave a conditional reduction. Haruzame0 divided its two branches into residue classes modulo five and seven. These results leave four hypotheses open.",
+    "revision": "c248912899eb4c3127707a681dfdf787f6ede7d7",
+    "sha256": "957811e400d38fa0e93bca3c5619a8fb47f7c0e32b520e12629f1b343de81738"
+  },
+  "source_digest": "957811e400d38fa0e93bca3c5619a8fb47f7c0e32b520e12629f1b343de81738",
+  "sources": {
+    "README.md": {
+      "sha256": "957811e400d38fa0e93bca3c5619a8fb47f7c0e32b520e12629f1b343de81738"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Init\n\ndef zhouIsPrime (p : Nat) : Prop :=\n  2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p\n\ndef zhouPredecessor (p q : Nat) : Prop :=\n  zhouIsPrime q ∧ q < p ∧ ∃ a b : Nat, p - q = 2 ^ a * 3 ^ b\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : Nat, zhouIsPrime p → 3 ≤ p → ∃ q : Nat, zhouPredecessor p q\n",
+    "state": "preparing",
+    "target_digest": "3bf17826f43737ca83808612ec2a19acdfdd8d83ed8691710e994413a9a90418"
+  },
+  "target_id": "proposition"
+}
